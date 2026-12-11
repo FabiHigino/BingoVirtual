@@ -31,7 +31,7 @@ body {
 
 .app-container {
   width: 100%;
-  max-width: 1200px;
+  max-width: 1400px;
   display: flex;
   flex-direction: column;
   gap: 24px;
@@ -213,37 +213,37 @@ body {
 .board-grid {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 16px;
 }
 
 .board-row {
   display: grid;
-  grid-template-columns: 44px repeat(15, 1fr);
-  gap: 6px;
+  grid-template-columns: 56px repeat(15, 1fr);
+  gap: 10px;
   align-items: center;
 }
 
 .row-letter {
-  height: 40px;
+  height: 58px;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-weight: 800;
-  font-size: 1.1rem;
+  font-weight: 900;
+  font-size: 1.4rem;
   color: var(--primary);
   background: var(--bg);
-  border-radius: 8px;
+  border-radius: 12px;
 }
 
 .board-cell {
-  height: 40px;
+  height: 58px;
   display: flex;
   align-items: center;
   justify-content: center;
-  border-radius: 8px;
-  font-size: 0.9rem;
+  border-radius: 12px;
+  font-size: 1.1rem;
   font-weight: 600;
-  color: var(--muted);
+  color: #94a3b8;
   background: #f8fafc;
   border: 1px solid var(--border);
   transition: all 0.25s ease;
@@ -252,13 +252,20 @@ body {
 .board-cell.drawn {
   background: var(--primary);
   color: #fff;
-  border-color: var(--primary);
+  border: 2px solid var(--primary);
+  font-size: 1.45rem;
+  font-weight: 900;
+  transform: scale(1.08);
+  box-shadow: 0 6px 14px rgba(15, 23, 42, 0.3);
 }
 
 .board-cell.latest {
-  background: var(--accent);
-  border-color: var(--accent);
-  box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.25);
+  background: #0284c7;
+  border: 2px solid #0369a1;
+  font-size: 1.55rem;
+  transform: scale(1.15);
+  box-shadow: 0 0 0 5px rgba(14, 165, 233, 0.35), 0 8px 18px rgba(2, 132, 199, 0.4);
+  z-index: 2;
 }
 
 /* Modal Pedra Maior */
@@ -375,15 +382,23 @@ body {
   flex: 1;
 }
 
-@media (max-width: 960px) {
+@media (max-width: 1080px) {
   .main-layout {
     grid-template-columns: 1fr;
   }
   .board-row {
-    grid-template-columns: 36px repeat(15, minmax(20px, 1fr));
+    grid-template-columns: 40px repeat(15, minmax(22px, 1fr));
+    gap: 6px;
   }
+  .row-letter,
   .board-cell {
-    height: 32px;
-    font-size: 0.75rem;
+    height: 42px;
+    font-size: 0.9rem;
+  }
+  .board-cell.drawn {
+    font-size: 1.05rem;
+  }
+  .board-cell.latest {
+    font-size: 1.15rem;
   }
 }
