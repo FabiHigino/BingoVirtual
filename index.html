@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bingo Virtual</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-container">
+    <header class="app-header">
+      <div class="brand">
+        <h1>Bingo Virtual</h1>
+        <span class="badge" id="drawn-counter">0 / 75</span>
+      </div>
+      <div class="header-actions">
+        <button id="btn-pedra-maior" class="btn btn-secondary">Pedra Maior</button>
+        <button id="btn-reset" class="btn btn-danger">Resetar Bingo</button>
+      </div>
+    </header>
+
+    <main class="main-layout">
+      <!-- Seção da Globo de Bingo -->
+      <section class="globe-section">
+        <div class="cage-wrapper">
+          <canvas id="globe-canvas" width="360" height="340" aria-label="Globo de Bingo"></canvas>
+        </div>
+
+        <div class="current-ball-display">
+          <span class="label">Última Pedra</span>
+          <div id="last-ball" class="ball-hero empty">—</div>
+        </div>
+
+        <div class="globe-actions">
+          <button id="btn-spin" class="btn btn-secondary btn-large">
+            Girar Globo
+          </button>
+          <button id="btn-draw" class="btn btn-primary btn-large">
+            Tirar Bola
+          </button>
+        </div>
+      </section>
+
+      <!-- Tabuleiro 1 a 75 -->
+      <section class="board-section">
+        <div class="board-grid" id="bingo-board" aria-label="Tabuleiro de números sorteados">
+          <!-- Gerado via JS -->
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Modal Pedra Maior -->
+  <div id="modal-pedra" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="modal-title">Pedra Maior</h2>
+        <button id="btn-close-modal" class="btn-icon" aria-label="Fechar">&times;</button>
+      </div>
+      <p class="modal-subtitle">
+        Tire as pedras sem revelar. Quando todos tiverem tirado, revele todas de uma vez.
+      </p>
+
+      <div id="pedra-slots" class="pedra-slots">
+        <span class="empty-hint">Nenhuma pedra tirada ainda.</span>
+      </div>
+
+      <div class="modal-actions">
+        <button id="btn-draw-pedra" class="btn btn-primary">Tirar Pedra Maior</button>
+        <button id="btn-reveal-pedras" class="btn btn-accent" disabled>Revelar Todas de uma Vez</button>
+        <button id="btn-reset-pedra" class="btn btn-secondary">Limpar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Confirmar Reset -->
+  <div id="modal-reset" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="reset-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="reset-title">Resetar Bingo?</h2>
+        <button id="btn-close-reset" class="btn-icon" aria-label="Fechar">&times;</button>
+      </div>
+      <p class="modal-subtitle">
+        Todos os números sorteados no tabuleiro serão apagados para iniciar uma nova rodada.
+      </p>
+      <div class="modal-actions">
+        <button id="btn-cancel-reset" class="btn btn-secondary">Cancelar</button>
+        <button id="btn-confirm-reset" class="btn btn-danger">Sim, Resetar</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
